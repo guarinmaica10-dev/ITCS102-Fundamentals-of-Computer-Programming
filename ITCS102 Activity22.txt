@@ -1,0 +1,78 @@
+Eugene = ["The main protagonist and a Spirit Detective who investigates and fights demonic threats in the Human Realm."]
+Alfred = ["A tough human ally with strong spiritual power who wields a Spirit Sword and fights alongside Eugene."]
+Dennis = ["A former demon strategist with a demon fox soul in a human body who acts as the team’s tactician."]
+Vincent = ["A Jagan eye bearer and pure demon fighter who joins the group as a skilled combatant."]
+
+Recca = ["The main protagonist and leader of Team Hokage. He is a ninja-obsessed teen who is the true heir to the Hokage clan and wields fire powers through eight Flame Dragons (including Resshin, Nadare, and Setsuna)."]
+Tokiya = ["A calm, protective strategist on Team Hokage who fights using Ensui, a sword that controls water."]
+Fuko = ["A fierce frontline fighter who uses Fujin, a madogu (mystical weapon) that lets her manipulate wind."]
+Domon = ["The team’s powerhouse who relies on raw physical strength and earth-based madogu such as Dosei no Wa."]
+
+Inuyasha = ["The half-dog demon protagonist and group leader who wields the Tessaiga and searches for the Shikon Jewel shards."]
+Kagome = ["A modern-day schoolgirl and Kikyo’s reincarnation who travels to feudal Japan, locates jewel shards, and helps guide Inuyasha."]
+
+Himura = ["Former Hitokiri Battosai assassin turned wandering pacifist who fights with a reverse-blade sword (sakabato) and vows never to kill again."]
+Kamiya = ["Young instructor of the Kamiya Kasshin-ryu kendo dojo who takes Kenshin in and becomes his partner."]
+
+
+Ghost_Fighter = {"Eugene": Eugene, "Alfred": Alfred, "Dennis": Dennis, "Vincent": Vincent}
+Flame_of_Recca = {"Recca": Recca, "Tokiya": Tokiya, "Fuko": Fuko, "Domon": Domon}
+Inuyasha = {"Inuyasha": Inuyasha, "Kagome": Kagome}
+Samurai_X = {"Himura": Himura,"Kamiya": Kamiya }
+
+
+Demon = {"Ghost_Fighter": Ghost_Fighter, "Flame_Of_Recca": Flame_of_Recca}
+Love_story = {"Inuyasha": Inuyasha, "Samurai_X": Samurai_X}
+
+
+Anime = {"Old_Anime": Demon, "New_Anime": Love_story}
+
+
+print("== 1.Going down one level at a time ==")
+print("Anime[Old_Anime][Ghost_Fighter][Eugene][1]")
+
+print()
+print("== 2.Loop Level 1: categories==")
+for category in Anime:
+    print(category)
+
+print()
+print("== 3.Loop Level 1-2: categories and titles ==")
+for category, title in Anime.items():
+    print(category)
+    for title in title:
+        print("-", title)
+
+print()
+print("== 4. Loop All Levels ==")
+for category, title in Anime.items():
+    print(category)
+    for title, characters in title.items():
+        print(" " + title)
+        for name, info in characters.items():
+            print(" " + name)
+            print("Description:", info[0])
+            print("Power:", info[0])
+
+print()
+print("== 5. Count every character ==")
+count = 0
+for title in Anime.values():
+    for characters in title.values():
+        for name in characters:
+            count = count + 1
+print("Total characters:", count)
+
+print()
+print("== 6. Search for the characters ==")
+search = "Ryu"
+found = False
+for categories, title in Anime.items():
+    for title, characters in title.items():
+        if search in characters:
+            print(search,"is from",title,("category + "))
+            print("Power:",characters[search][1])
+            found : True
+if found == False:
+    print(search, "not found.")
+
